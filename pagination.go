@@ -48,6 +48,7 @@ func Pages[T Timestamped](ctx context.Context, c *Client, path string, values ur
 		return newParamError("limit", "must be a positive integer for pagination")
 	}
 
+	currentStart := start
 	for iteration := 0; iteration < MaxPaginationIterations; iteration++ {
 		var envelope Envelope[[]T]
 		if err := c.getJSON(ctx, path, q, &envelope); err != nil {
@@ -67,6 +68,10 @@ func Pages[T Timestamped](ctx context.Context, c *Client, path string, values ur
 		if next > end {
 			return nil
 		}
+		if next <= currentStart {
+			return fmt.Errorf("hyblock: pagination made no progress at startTime %d", currentStart)
+		}
+		currentStart = next
 		q.Set("startTime", strconv.FormatInt(next, 10))
 	}
 	return fmt.Errorf("hyblock: pagination exceeded %d iterations", MaxPaginationIterations)

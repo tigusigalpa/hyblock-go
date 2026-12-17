@@ -15,6 +15,27 @@ import (
 	"time"
 )
 
+type memoryLogger struct {
+	mu       sync.Mutex
+	messages []string
+}
+
+func (l *memoryLogger) Debugf(format string, args ...any) { l.add(format, args...) }
+func (l *memoryLogger) Infof(format string, args ...any)  { l.add(format, args...) }
+func (l *memoryLogger) Warnf(format string, args ...any)  { l.add(format, args...) }
+
+func (l *memoryLogger) add(format string, args ...any) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.messages = append(l.messages, fmt.Sprintf(format, args...))
+}
+
+func (l *memoryLogger) joined() string {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return strings.Join(l.messages, "\n")
+}
+
 func newTestClient(t *testing.T, server *httptest.Server, opts ...Option) *Client {
 	t.Helper()
 	base := []Option{WithBaseURL(server.URL), WithRateLimit(0, 0), WithRetry(1, time.Millisecond)}
@@ -312,6 +333,26 @@ func TestParamValidation(t *testing.T) {
 	}
 }
 
+func TestNewClientRejectsInvalidBaseURL(t *testing.T) {
+	for _, baseURL := range []string{"", "not-a-url", "ftp://example.com"} {
+		if _, err := NewClient("key", WithBaseURL(baseURL)); err == nil {
+			t.Fatalf("expected invalid base URL error for %q", baseURL)
+		}
+	}
+}
+
+func TestBackoffDelayCapsWithoutOverflow(t *testing.T) {
+	client, err := NewClient("key", WithRetry(5, time.Hour), WithMaxRetryDelay(10*time.Second))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for attempt := 1; attempt <= 5; attempt++ {
+		if got := client.backoffDelay(attempt, ""); got > 10*time.Second {
+			t.Fatalf("attempt %d jittered delay %s exceeds configured cap", attempt, got)
+		}
+	}
+}
+
 func TestWithHTTPClientDoesNotMutateCallerClient(t *testing.T) {
 	custom := &http.Client{}
 	client, err := NewClient("key", WithHTTPClient(custom), WithTimeout(3*time.Second))
@@ -323,6 +364,27 @@ func TestWithHTTPClientDoesNotMutateCallerClient(t *testing.T) {
 	}
 	if client.httpClient.Timeout != 3*time.Second {
 		t.Fatalf("client timeout = %s", client.httpClient.Timeout)
+	}
+}
+
+func TestLoggerNeverReceivesAPIKey(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusServiceUnavailable)
+		_, _ = w.Write([]byte(`{"detail":{"error_code":"SERVICE_UNAVAILABLE","message":"unavailable"}}`))
+	}))
+	defer server.Close()
+	logger := &memoryLogger{}
+	client := newTestClient(t, server, WithLogger(logger), WithRetry(2, time.Millisecond))
+	_, err := client.OpenInterest(context.Background(), OpenInterestParams{Coin: "BTC", Timeframe: Timeframe1h})
+	if err == nil {
+		t.Fatal("expected server error")
+	}
+	logs := logger.joined()
+	if logs == "" {
+		t.Fatal("expected logger output")
+	}
+	if strings.Contains(logs, "test-key") {
+		t.Fatalf("logger output leaked API key: %s", logs)
 	}
 }
 
@@ -506,6 +568,24 @@ func TestFetchAllPagination(t *testing.T) {
 	mu.Unlock()
 	if len(gotStarts) != 2 || gotStarts[0] != "1000" || gotStarts[1] != "1120" {
 		t.Fatalf("starts = %v", gotStarts)
+	}
+}
+
+func TestFetchAllDetectsNonProgressingPagination(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"data":[{"openDate":1000,"open":1,"high":1,"low":1,"close":1},{"openDate":1000,"open":1,"high":1,"low":1,"close":1}]}`))
+	}))
+	defer server.Close()
+	client := newTestClient(t, server)
+	values := url.Values{}
+	values.Set("startTime", "1000")
+	values.Set("endTime", "1200")
+	values.Set("timeframe", "1m")
+	values.Set("limit", "2")
+	_, err := FetchAll[Candle](context.Background(), client, "/openInterest", values)
+	if err == nil || !strings.Contains(err.Error(), "made no progress") {
+		t.Fatalf("expected non-progressing pagination error, got %v", err)
 	}
 }
 

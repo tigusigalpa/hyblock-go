@@ -107,7 +107,8 @@ func WithRateLimit(rpm, burst int) Option {
 }
 
 // WithLogger configures optional operational logging. The logger never
-// receives the API key. A nil logger restores the no-op logger.
+// receives the API key and must be safe for concurrent use. A nil logger
+// restores the no-op logger.
 func WithLogger(logger Logger) Option {
 	return func(c *Client) {
 		if logger == nil {
@@ -154,7 +155,7 @@ func NewClient(apiKey string, opts ...Option) (*Client, error) {
 		c.httpClient.Timeout = c.timeout
 	}
 	u, err := url.Parse(c.baseURL)
-	if err != nil || u.Scheme == "" || u.Host == "" {
+	if err != nil || u.Host == "" || (u.Scheme != "https" && u.Scheme != "http") {
 		return nil, fmt.Errorf("hyblock: invalid base URL %q", c.baseURL)
 	}
 	return c, nil
@@ -209,13 +210,28 @@ func (c *Client) backoffDelay(failedAttempt int, retryAfter string) time.Duratio
 	if shift > 20 {
 		shift = 20
 	}
-	delay := c.baseDelay << shift
+	delay := c.baseDelay
 	if delay <= 0 || delay > c.maxRetryDelay {
 		delay = c.maxRetryDelay
 	}
-	// Full jitter in [50%, 150%) prevents synchronized retry storms.
+	for i := 0; i < shift && delay < c.maxRetryDelay; i++ {
+		if delay > c.maxRetryDelay/2 {
+			delay = c.maxRetryDelay
+			break
+		}
+		delay *= 2
+	}
+	if delay > c.maxRetryDelay {
+		delay = c.maxRetryDelay
+	}
+	// Jitter in [50%, 150%) prevents synchronized retry storms. The configured
+	// maximum applies to the final jittered delay as well as the raw backoff.
 	jitter := 0.5 + rand.Float64()
-	return time.Duration(float64(delay) * jitter)
+	delay = time.Duration(float64(delay) * jitter)
+	if delay > c.maxRetryDelay {
+		delay = c.maxRetryDelay
+	}
+	return delay
 }
 
 func (c *Client) newRequest(ctx context.Context, path string, query url.Values) (*http.Request, error) {

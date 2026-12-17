@@ -260,6 +260,7 @@ type RawResponse struct {
 }
 
 // Logger is the minimal structured-logging interface accepted by WithLogger.
+// Implementations must be safe for concurrent use.
 type Logger interface {
 	Debugf(format string, args ...any)
 	Infof(format string, args ...any)
