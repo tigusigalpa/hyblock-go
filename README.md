@@ -1,8 +1,13 @@
 # hyblock-go
 
+![Hyblock Go — Go SDK for Hyblock Capital](https://i.postimg.cc/q7BVW4YL/hyblock-go-golang-hero-github.jpg)
+
 [![Go Version](https://img.shields.io/badge/Go-%3E%3D1.22-00ADD8?logo=go)](https://go.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/tigusigalpa/hyblock-go/actions/workflows/ci.yml/badge.svg)](https://github.com/tigusigalpa/hyblock-go/actions/workflows/ci.yml)
+[![Codecov](https://codecov.io/gh/tigusigalpa/hyblock-go/graph/badge.svg)](https://codecov.io/gh/tigusigalpa/hyblock-go)
+[![CodeQL](https://github.com/tigusigalpa/hyblock-go/actions/workflows/codeql.yml/badge.svg)](https://github.com/tigusigalpa/hyblock-go/actions/workflows/codeql.yml)
+[![Dependabot](https://img.shields.io/badge/Dependabot-configured-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/tigusigalpa/hyblock-go.svg)](https://pkg.go.dev/github.com/tigusigalpa/hyblock-go)
 [![Go Report Card](https://goreportcard.com/badge/github.com/tigusigalpa/hyblock-go)](https://goreportcard.com/report/github.com/tigusigalpa/hyblock-go)
 
@@ -419,10 +424,19 @@ Runnable programs are in [`examples/`](examples):
 go build ./...
 go vet ./...
 test -z "$(gofmt -l .)"
-go test -race ./...
+go test -race -covermode=atomic -coverprofile=coverage.out ./...
 ```
 
 The test suite uses `httptest.Server` mocks and covers endpoint wiring, authentication headers, parameter validation, typed decoding, error statuses, retries, pagination, and concurrent use.
+
+### Continuous integration and security
+
+- [CI](.github/workflows/ci.yml) checks formatting, runs `go vet` and race-enabled tests, and builds the SDK on Go 1.22 and the latest stable Go release. Live API tests are disabled in CI.
+- [Codecov](https://codecov.io/gh/tigusigalpa/hyblock-go) receives the coverage report from the stable Go job. [Coverage configuration](codecov.yml) excludes standalone example programs from the SDK's coverage metric.
+- [CodeQL](.github/workflows/codeql.yml) scans the Go code for vulnerabilities on pushes to `main`, pull requests targeting `main`, and weekly.
+- [Dependabot](.github/dependabot.yml) checks Go modules and GitHub Actions for updates weekly.
+
+To publish coverage, enable the repository in Codecov and add its upload token as the GitHub Actions repository secret `CODECOV_TOKEN` (or enable tokenless uploads for an eligible public repository). A Codecov upload error does not fail the test job. CodeQL requires GitHub code scanning to be available for the repository; use advanced setup for the supplied workflow.
 
 The machine-readable endpoint snapshot used to generate the implementation is stored at [`internal/spec/endpoints.json`](internal/spec/endpoints.json).
 

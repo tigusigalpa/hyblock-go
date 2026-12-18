@@ -1,0 +1,3 @@
+# Report coverage for the SDK itself, not the standalone example programs.
+ignore:
+  - "examples/**/*"
