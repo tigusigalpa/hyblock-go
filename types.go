@@ -8,7 +8,7 @@ import (
 )
 
 // Version is the semantic version of this SDK.
-const Version = "0.1.0"
+const Version = "1.1.0"
 
 // DefaultBaseURL is the Hyblock Capital API v2 base URL.
 const DefaultBaseURL = "https://api.hyblockcapital.com/v2"
