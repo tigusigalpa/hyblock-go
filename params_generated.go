@@ -28,7 +28,7 @@ type AnchoredCLSParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredCLSParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -99,7 +99,7 @@ type AnchoredCLSDParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredCLSDParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -170,7 +170,7 @@ type AnchoredCVDParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredCVDParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -242,10 +242,10 @@ type AnchoredGlobalAccountsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredGlobalAccountsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -309,7 +309,7 @@ type AnchoredLiquidationLevelsCountParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredLiquidationLevelsCountParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -375,7 +375,7 @@ type AnchoredLiquidationLevelsSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredLiquidationLevelsSizeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -443,7 +443,7 @@ type AnchoredOIDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredOIDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -512,10 +512,10 @@ type AnchoredTopTraderAccountsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredTopTraderAccountsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -579,10 +579,10 @@ type AnchoredTopTraderPositionsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredTopTraderPositionsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -646,10 +646,10 @@ type AnchoredWhaleRetailDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AnchoredWhaleRetailDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -717,7 +717,7 @@ type AsksIncreaseDecreaseParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p AsksIncreaseDecreaseParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -791,7 +791,7 @@ type BestBidAskParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BestBidAskParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -861,7 +861,7 @@ type BidAskParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BidAskParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -937,7 +937,7 @@ type BidAskDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BidAskDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1013,7 +1013,7 @@ type BidAskRatioParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BidAskRatioParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1089,7 +1089,7 @@ type BidAskRatioDiffParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BidAskRatioDiffParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1163,7 +1163,7 @@ type BidsAskSpreadParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BidsAskSpreadParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1233,7 +1233,7 @@ type BidsIncreaseDecreaseParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BidsIncreaseDecreaseParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1307,7 +1307,7 @@ type BotTrackerParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BotTrackerParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1377,7 +1377,7 @@ type BuySellTradeCountRatioParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BuySellTradeCountRatioParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1453,7 +1453,7 @@ type BuyVolumeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BuyVolumeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1525,10 +1525,10 @@ type BvolParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p BvolParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1623,7 +1623,7 @@ type CombinedBookParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p CombinedBookParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1687,10 +1687,10 @@ type CumulativeLiqLevelParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p CumulativeLiqLevelParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if err := validateCSVEnum("leverage", p.Leverage, "all", "low", "medium", "high"); err != nil {
@@ -1726,7 +1726,7 @@ type DataAvailabilityParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p DataAvailabilityParams) Validate() error {
-	if p.EndpointName == "" {
+	if isBlank(p.EndpointName) {
 		return newParamError("endpointName", "is required")
 	}
 	return nil
@@ -1767,10 +1767,10 @@ type DvolParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p DvolParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1817,7 +1817,7 @@ type EndpointInfoParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p EndpointInfoParams) Validate() error {
-	if p.EndpointName == "" {
+	if isBlank(p.EndpointName) {
 		return newParamError("endpointName", "is required")
 	}
 	return nil
@@ -1856,13 +1856,13 @@ type ExchangePremiumParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p ExchangePremiumParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange1 == "" {
+	if isBlank(p.Exchange1) {
 		return newParamError("exchange1", "is required")
 	}
-	if p.Exchange2 == "" {
+	if isBlank(p.Exchange2) {
 		return newParamError("exchange2", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -1986,7 +1986,7 @@ type FundingRateParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p FundingRateParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -2058,10 +2058,10 @@ type GlobalAccountsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalAccountsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -2933,7 +2933,7 @@ type GlobalGlobalAccountsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalGlobalAccountsParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4013,7 +4013,7 @@ type GlobalStopLossSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalStopLossSizeParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4092,7 +4092,7 @@ type GlobalTakeProfitSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalTakeProfitSizeParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4169,7 +4169,7 @@ type GlobalTopTraderAccountsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalTopTraderAccountsParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4237,7 +4237,7 @@ type GlobalTopTraderPositionsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalTopTraderPositionsParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4372,7 +4372,7 @@ type GlobalTraderSentimentGapParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalTraderSentimentGapParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4507,7 +4507,7 @@ type GlobalTrueRetailLongShortParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalTrueRetailLongShortParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4725,7 +4725,7 @@ type GlobalWhalePositionDominanceParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalWhalePositionDominanceParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4793,7 +4793,7 @@ type GlobalWhaleRetailDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p GlobalWhaleRetailDeltaParams) Validate() error {
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4859,10 +4859,10 @@ type KlineParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p KlineParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -4959,7 +4959,7 @@ type LimitOrderAverageSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LimitOrderAverageSizeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5035,7 +5035,7 @@ type LimitOrderCountParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LimitOrderCountParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5111,7 +5111,7 @@ type LimitOrderCountRatioParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LimitOrderCountRatioParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5187,7 +5187,7 @@ type LiquidationParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LiquidationParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5257,7 +5257,7 @@ type LiquidationHeatmapParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LiquidationHeatmapParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if err := validateOptionalEnum("lookback", p.Lookback, "12h", "1d", "3d", "7d", "1m", "3m", "6m", "1y", "2y"); err != nil {
@@ -5317,10 +5317,10 @@ type LiquidationLevelsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LiquidationLevelsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if err := validateCSVEnum("leverage", p.Leverage, "all", "low", "medium", "high"); err != nil {
@@ -5372,7 +5372,7 @@ type LiquidationLevelsCountParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LiquidationLevelsCountParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5435,7 +5435,7 @@ type LiquidationLevelsSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LiquidationLevelsSizeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5498,10 +5498,10 @@ type LiquidationLevelsTradingViewParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p LiquidationLevelsTradingViewParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if err := validateUnixField("timestamp", p.Timestamp); err != nil {
@@ -5571,10 +5571,10 @@ type MarginLendingRatioParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p MarginLendingRatioParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5637,7 +5637,7 @@ type MarketImbalanceIndexParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p MarketImbalanceIndexParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5707,7 +5707,7 @@ type MarketOrderAverageSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p MarketOrderAverageSizeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5783,7 +5783,7 @@ type MarketOrderCountParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p MarketOrderCountParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5859,7 +5859,7 @@ type MarketOrderCountRatioParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p MarketOrderCountRatioParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -5933,7 +5933,7 @@ type NetLongShortParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p NetLongShortParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6001,7 +6001,7 @@ type NetLongShortDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p NetLongShortDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6061,13 +6061,13 @@ type NetPositionsHeatmapDataParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p NetPositionsHeatmapDataParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
-	if p.GraphType == "" {
+	if isBlank(p.GraphType) {
 		return newParamError("graphType", "is required")
 	}
 	if err := validateEnumValue("graphType", p.GraphType, "netLongs", "netShorts", "netLongShortDelta", "openInterest"); err != nil {
@@ -6119,7 +6119,7 @@ type OpenInterestParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p OpenInterestParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6187,7 +6187,7 @@ type OpenInterestDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p OpenInterestDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6255,7 +6255,7 @@ type ParticipationRatioParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p ParticipationRatioParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6337,10 +6337,10 @@ type PreviousDayLevelParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p PreviousDayLevelParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6401,10 +6401,10 @@ type PreviousMonthLevelParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p PreviousMonthLevelParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6465,10 +6465,10 @@ type PreviousWeekLevelParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p PreviousWeekLevelParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6523,16 +6523,16 @@ type ProfilesToolDataParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p ProfilesToolDataParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if err := validateOptionalEnum("lookback", p.Lookback, "d", "w", "m", "qtr", "y", "1d", "7d", "30d", "90d", "365d"); err != nil {
 		return err
 	}
-	if p.ProfileType == "" {
+	if isBlank(p.ProfileType) {
 		return newParamError("profileType", "is required")
 	}
 	if err := validateEnumValue("profileType", p.ProfileType, "netLongs", "netShorts", "netLongShortDelta", "openInterestDelta", "openPositions", "buySell", "volume", "volumeDelta", "liquidations", "liquidationDelta"); err != nil {
@@ -6585,7 +6585,7 @@ type SellVolumeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p SellVolumeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6661,7 +6661,7 @@ type SlippageParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p SlippageParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6733,10 +6733,10 @@ type SqueezeIntensityParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p SqueezeIntensityParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6853,10 +6853,10 @@ type StopLossSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p StopLossSizeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -6931,10 +6931,10 @@ type StopLossSpreadParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p StopLossSpreadParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7005,10 +7005,10 @@ type TakeProfitSizeParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TakeProfitSizeParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7083,10 +7083,10 @@ type TakeProfitSpreadParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TakeProfitSpreadParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7153,10 +7153,10 @@ type TopTraderAccountsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TopTraderAccountsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7217,10 +7217,10 @@ type TopTraderAverageLeverageDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TopTraderAverageLeverageDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7281,10 +7281,10 @@ type TopTraderAverageLeverageUsedParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TopTraderAverageLeverageUsedParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7345,10 +7345,10 @@ type TopTraderMarginUsedParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TopTraderMarginUsedParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7409,10 +7409,10 @@ type TopTraderMarginUsedDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TopTraderMarginUsedDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7473,10 +7473,10 @@ type TopTraderPositionsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TopTraderPositionsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7539,7 +7539,7 @@ type TradeCountParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TradeCountParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7605,10 +7605,10 @@ type TraderSentimentGapParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TraderSentimentGapParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7671,7 +7671,7 @@ type TransferOfContractsParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TransferOfContractsParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7737,10 +7737,10 @@ type TrueRetailLongShortParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p TrueRetailLongShortParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7871,7 +7871,7 @@ type VolumeDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p VolumeDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -7944,7 +7944,7 @@ type VolumeRatioParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p VolumeRatioParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -8073,10 +8073,10 @@ type WhalePositionDominanceParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p WhalePositionDominanceParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {
@@ -8137,10 +8137,10 @@ type WhaleRetailDeltaParams struct {
 
 // Validate checks required parameters and documented enum/range constraints.
 func (p WhaleRetailDeltaParams) Validate() error {
-	if p.Coin == "" {
+	if isBlank(p.Coin) {
 		return newParamError("coin", "is required")
 	}
-	if p.Exchange == "" {
+	if isBlank(p.Exchange) {
 		return newParamError("exchange", "is required")
 	}
 	if !p.Timeframe.Valid() {

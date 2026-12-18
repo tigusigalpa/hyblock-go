@@ -31,9 +31,12 @@ func newTokenBucket(rpm, burst int) *tokenBucket {
 // wait blocks until one token is available or ctx is canceled.
 func (b *tokenBucket) wait(ctx context.Context) error {
 	if b == nil {
-		return nil
+		return ctx.Err()
 	}
 	for {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
 		b.mu.Lock()
 		now := time.Now()
 		elapsed := now.Sub(b.last).Seconds()

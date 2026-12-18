@@ -14,6 +14,11 @@ import (
 // API error classes documented by Hyblock. The endpoint coverage test covers
 // the 200 response shape; this matrix covers client-visible error behavior.
 func TestEndpointErrorMatrix(t *testing.T) {
+	contracts := loadEndpointContracts(t)
+	wantMethods := make(map[string]bool, len(contracts))
+	for _, contract := range contracts {
+		wantMethods[contract.Method] = true
+	}
 	scenarios := []struct {
 		name             string
 		status           int
@@ -85,7 +90,12 @@ func TestEndpointErrorMatrix(t *testing.T) {
 				t.Fatal(err)
 			}
 			calls := endpointTestCalls(client, context.Background())
+			seen := make(map[string]bool, len(calls))
 			for _, endpoint := range calls {
+				if !wantMethods[endpoint.name] || seen[endpoint.name] {
+					t.Fatalf("unexpected or repeated endpoint test: %s", endpoint.name)
+				}
+				seen[endpoint.name] = true
 				endpoint := endpoint
 				t.Run(endpoint.name, func(t *testing.T) {
 					err := endpoint.call()
@@ -96,6 +106,11 @@ func TestEndpointErrorMatrix(t *testing.T) {
 						t.Fatalf("unexpected error type/value: %T: %v", err, err)
 					}
 				})
+			}
+			for name := range wantMethods {
+				if !seen[name] {
+					t.Errorf("missing error-matrix test for %s", name)
+				}
 			}
 			wantRequests := int64(len(calls) * scenario.expectedAttempts)
 			if got := requests.Load(); got != wantRequests {

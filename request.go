@@ -1,12 +1,17 @@
 package hyblock
 
 import (
+	"math"
 	"net/url"
 	"strconv"
 	"strings"
 )
 
 var validLimits = map[int]struct{}{5: {}, 10: {}, 20: {}, 50: {}, 100: {}, 500: {}, 1000: {}}
+
+func isBlank[T ~string](value T) bool {
+	return strings.TrimSpace(string(value)) == ""
+}
 
 func validateLimit(field string, limit *int) error {
 	if limit == nil {
@@ -74,22 +79,9 @@ func validateDepthMode(depth *string, allowQuote, allowFull bool) error {
 	return nil
 }
 
-func validateDepth(depth *string) error {
-	// Compatibility validator used by tests and older generated code: allow the
-	// broadest documented depth vocabulary.
-	return validateDepthMode(depth, true, true)
-}
-
 func validateSort(sort *Sort) error {
 	if sort != nil && !sort.Valid() {
 		return newParamError("sort", "must be asc or desc")
-	}
-	return nil
-}
-
-func validateAdvanceFilter(filter *AdvanceFilter) error {
-	if filter != nil && !filter.Valid() {
-		return newParamError("advanceFilter", "must be none, normalize, anchor_1h, anchor_4h, or anchor_1d")
 	}
 	return nil
 }
@@ -145,17 +137,17 @@ func validateBucket(bucket *string) error {
 	if *bucket == "all" {
 		return nil
 	}
-	seen := make(map[string]struct{})
+	seen := make(map[int]struct{})
 	for _, part := range strings.Split(*bucket, ",") {
 		part = strings.TrimSpace(part)
 		n, err := strconv.Atoi(part)
-		if err != nil || n < 1 || n > 7 {
+		if err != nil || n < 1 || n > 7 || strconv.Itoa(n) != part {
 			return newParamError("bucket", "must be all or comma-separated bucket numbers from 1 through 7")
 		}
-		if _, ok := seen[part]; ok {
+		if _, ok := seen[n]; ok {
 			return newParamError("bucket", "contains duplicate bucket %q", part)
 		}
-		seen[part] = struct{}{}
+		seen[n] = struct{}{}
 	}
 	return nil
 }
@@ -170,7 +162,7 @@ func validateOIDV(value *string) error {
 	}
 	for _, part := range parts {
 		n, err := strconv.ParseFloat(strings.TrimSpace(part), 64)
-		if err != nil || n < -1 || n > 1 {
+		if err != nil || math.IsNaN(n) || n < -1 || n > 1 {
 			return newParamError("oidv", "values must be floats between -1 and 1")
 		}
 	}

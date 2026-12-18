@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Prevent API-key disclosure on cross-origin HTTP redirects and avoid logging query values.
+- Apply the default HTTP timeout when a supplied HTTP client has no timeout.
+- Request plain text for the health check and JSON for typed data endpoints.
+- Guard retry delay calculations against overflow and handle canceled rate-limit waits.
+- Reject invalid successful JSON responses instead of returning empty results.
+- Validate pagination ordering, range, uniqueness, and progress before delivering pages; isolate the cursor from callback mutations and handle short pages safely.
+- Reject pagination with per-request normalization to avoid combining incompatible normalized values.
+- Reject blank required parameters, invalid non-finite OIDV and malformed bucket values; classify local parameter errors consistently with API invalid-input errors.
+- Improve required-plan detection when an error mentions the current subscription plan.
+
+### Added
+
+- Spec-driven endpoint contract tests and regression tests for the client and pagination.
+- Opt-in live API smoke test (not enabled in the ordinary test suite).
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

@@ -17,7 +17,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	end := time.Now().UTC()
+	end := time.Now().UTC().Truncate(24 * time.Hour)
 	start := end.AddDate(0, -3, 0)
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()

@@ -1,4 +1,4 @@
-// Package hyblock provides a production-ready Go client for the Hyblock
+// Package hyblock provides a Go client for the Hyblock
 // Capital API v2.
 //
 // The client uses API-key authentication, typed request and response models,

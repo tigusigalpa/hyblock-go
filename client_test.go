@@ -547,7 +547,11 @@ func TestFetchAllPagination(t *testing.T) {
 			_, _ = w.Write([]byte(`{"data":[{"openDate":1000,"open":1,"high":1,"low":1,"close":1},{"openDate":1060,"open":2,"high":2,"low":2,"close":2}]}`))
 			return
 		}
-		_, _ = w.Write([]byte(`{"data":[{"openDate":1120,"open":3,"high":3,"low":3,"close":3}]}`))
+		if start == "1120" {
+			_, _ = w.Write([]byte(`{"data":[{"openDate":1120,"open":3,"high":3,"low":3,"close":3}]}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"data":[]}`))
 	}))
 	defer server.Close()
 	client := newTestClient(t, server)
@@ -566,7 +570,7 @@ func TestFetchAllPagination(t *testing.T) {
 	mu.Lock()
 	gotStarts := append([]string(nil), starts...)
 	mu.Unlock()
-	if len(gotStarts) != 2 || gotStarts[0] != "1000" || gotStarts[1] != "1120" {
+	if len(gotStarts) != 3 || gotStarts[0] != "1000" || gotStarts[1] != "1120" || gotStarts[2] != "1180" {
 		t.Fatalf("starts = %v", gotStarts)
 	}
 }

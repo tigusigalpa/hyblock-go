@@ -6,7 +6,7 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/tigusigalpa/hyblock-go.svg)](https://pkg.go.dev/github.com/tigusigalpa/hyblock-go)
 [![Go Report Card](https://goreportcard.com/badge/github.com/tigusigalpa/hyblock-go)](https://goreportcard.com/report/github.com/tigusigalpa/hyblock-go)
 
-Production-ready Go SDK for the [Hyblock Capital API v2](https://docs.hyblockcapital.com/). It uses only the Go standard library, supports `context.Context` everywhere, typed errors, retries, client-side rate limiting, pagination helpers, and typed models for the documented endpoints.
+Go SDK for the [Hyblock Capital API v2](https://docs.hyblockcapital.com/). It uses only the Go standard library, supports `context.Context` everywhere, typed errors, retries, client-side rate limiting, pagination helpers, and typed models for documented endpoints.
 
 ## About Hyblock Capital
 
@@ -92,14 +92,19 @@ client, err := hyblock.NewClient("your-api-key",
 
 | Option | Purpose | Default |
 | --- | --- | --- |
-| `WithHTTPClient` | Supply a custom `*http.Client` | 30-second client |
+| `WithHTTPClient` | Supply a custom `*http.Client` (zero timeout falls back to 30 seconds) | 30-second client |
 | `WithBaseURL` | Override API base URL, useful for tests | `https://api.hyblockcapital.com/v2` |
 | `WithTimeout` | HTTP timeout | 30 seconds |
 | `WithRetry` | Maximum attempts and base backoff | 5 attempts, 500 ms |
-| `WithMaxRetryDelay` | Cap retry backoff | 10 seconds |
+| `WithMaxRetryDelay` | Cap local exponential backoff (not server `Retry-After`) | 10 seconds |
 | `WithRateLimit` | Client-side token bucket `(rpm, burst)` | Professional: 600 rpm, burst 20 |
 | `WithLogger` | Optional `Debugf`/`Infof`/`Warnf` logger | no-op |
 | `WithUserAgent` | Override user agent | `hyblock-go/0.1.0 (+https://github.com/tigusigalpa/hyblock-go)` |
+
+The client follows same-origin redirects but refuses redirects to a different
+host, port, or scheme to prevent leaking the API key. Use HTTPS for real API
+credentials. The supplied HTTP client is copied; custom redirect policies are
+preserved within that security boundary.
 
 ## Plans, history, and rate limits
 
@@ -117,7 +122,7 @@ hyblock.WithRateLimit(hyblock.AdvancedRateLimitRPM, hyblock.AdvancedRateLimitBur
 hyblock.WithRateLimit(hyblock.ProfessionalRateLimitRPM, hyblock.ProfessionalRateLimitBurst)
 ```
 
-The limiter is implemented locally in the SDK; `golang.org/x/time/rate` is not used.
+The limiter is implemented locally in the SDK; `golang.org/x/time/rate` is not used. It is per client instance, not a distributed limiter, and does not track the plan's daily API quota.
 
 ## Errors and retries
 
@@ -158,6 +163,16 @@ Retry policy:
 - default maximum is 5 attempts including the initial request;
 - every attempt respects `context.Context` cancellation and deadlines.
 
+Set a deadline on the context to bound the complete operation, including
+rate-limit waits and retry delays. The HTTP client timeout applies to an
+individual HTTP request, not the entire retry loop.
+
+Client-side parameter validation returns `*ParamError` without making a
+network request. Both local invalid parameters and API `INVALID_INPUT` errors
+match `errors.Is(err, hyblock.ErrInvalidInput)`. Typed methods treat empty,
+malformed or missing/`null` JSON data as an error; an explicit empty array
+(`{"data":[]}`) is a valid empty time series.
+
 ## Pagination and long history
 
 Most time-series endpoints use `startTime`/`endTime` Unix seconds, `limit`, and `sort`. The generic `FetchAll` helper and the `OpenInterest` convenience wrapper advance the time window safely and stop after at most 10,000 iterations.
@@ -165,7 +180,7 @@ Most time-series endpoints use `startTime`/`endTime` Unix seconds, `limit`, and 
 Fetch three months of daily open interest:
 
 ```go
-end := time.Now().UTC()
+end := time.Now().UTC().Truncate(24 * time.Hour)
 start := end.AddDate(0, -3, 0)
 
 candles, err := client.FetchAllOpenInterest(ctx, hyblock.OpenInterestParams{
@@ -177,7 +192,13 @@ candles, err := client.FetchAllOpenInterest(ctx, hyblock.OpenInterestParams{
 })
 ```
 
-For other typed series use `FetchAll[T]` with `params.Values()` after validation, or consume pages incrementally with `Pages[T]`.
+For other typed candle series use `FetchAll[T]` with `params.Values()` after validation, or consume pages incrementally with `Pages[T]`. Choose bounds aligned to the requested timeframe. The helpers force ascending order, require unique timestamps within the range, and continue until the end of the range or an empty page, even after a short page. They report unexpected repeated or out-of-range data instead of silently returning a partial series.
+
+Do not use these helpers for snapshot/heatmap records with multiple items per
+timestamp. Since the API's normalization is per request, pagination with
+`advanceFilter=normalize` is rejected; fetch the raw history and normalize the
+complete result if needed. Single endpoint calls still support normalization
+where documented.
 
 ## Request model notes
 
@@ -404,6 +425,32 @@ go test -race ./...
 The test suite uses `httptest.Server` mocks and covers endpoint wiring, authentication headers, parameter validation, typed decoding, error statuses, retries, pagination, and concurrent use.
 
 The machine-readable endpoint snapshot used to generate the implementation is stored at [`internal/spec/endpoints.json`](internal/spec/endpoints.json).
+
+The endpoint contract test checks every snapshot operation's method signature,
+route, required/optional query parameters, documented examples, and
+decommissioned status. The snapshot contains request metadata and response
+schema names; it does not contain the full response schemas or a regeneration
+tool. Update the typed response models and fixtures alongside any upstream
+schema change.
+
+The normal test suite uses local HTTP mocks. To explicitly verify a real
+connection, set `HYBLOCK_API_KEY` in your environment and opt in to the live
+smoke test (three API requests: ping, catalog and open interest):
+
+```bash
+HYBLOCK_LIVE_TEST=1 go test -run '^TestLiveAPI$' -v
+```
+
+In PowerShell:
+
+```powershell
+$env:HYBLOCK_LIVE_TEST = '1'
+go test -run '^TestLiveAPI$' -v
+Remove-Item Env:HYBLOCK_LIVE_TEST
+```
+
+Live tests require an eligible subscription/key and consume quota; they are
+skipped by default.
 
 ## Contributing
 

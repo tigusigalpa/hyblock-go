@@ -12,7 +12,8 @@ import (
 var (
 	// ErrMissingAPIKey is returned when no API key is configured.
 	ErrMissingAPIKey = errors.New("hyblock: missing API key — set HYBLOCK_API_KEY or pass a key to NewClient")
-	// ErrInvalidInput is returned when the API rejects a parameter as invalid.
+	// ErrInvalidInput is returned for local validation failures and when the
+	// API rejects a parameter as invalid.
 	ErrInvalidInput = errors.New("hyblock: invalid input")
 	// ErrBadRequest is returned for HTTP 400 responses.
 	ErrBadRequest = errors.New("hyblock: bad request")
@@ -48,6 +49,9 @@ func (e *ParamError) Error() string {
 	}
 	return fmt.Sprintf("hyblock: invalid parameter %s: %s", e.Field, e.Message)
 }
+
+// Is allows errors.Is to classify local validation failures as ErrInvalidInput.
+func (e *ParamError) Is(target error) bool { return target == ErrInvalidInput }
 
 func newParamError(field, format string, args ...any) *ParamError {
 	return &ParamError{Field: field, Message: fmt.Sprintf(format, args...)}
@@ -99,19 +103,45 @@ func (e *RateLimitError) Error() string {
 
 // Unwrap returns the underlying APIError.
 func (e *RateLimitError) Unwrap() error {
-	if e == nil {
+	if e == nil || e.APIError == nil {
 		return nil
 	}
 	return e.APIError
 }
 
-var planRE = regexp.MustCompile(`(?i)\b(free|advanced|professional)\b`)
+var (
+	planRE         = regexp.MustCompile(`(?i)\b(free|advanced|professional)\b`)
+	requiredPlanRE = regexp.MustCompile(`(?i)\b(?:requires?|upgrade to|available on|available with)\s+(?:the\s+|an?\s+)?(free|advanced|professional)\b|\b(free|advanced|professional)\s+(?:plan\s+)?(?:is\s+)?required\b`)
+)
+
+func detectRequiredPlan(message string) string {
+	// Prefer a plan explicitly named as required. A message can mention
+	// the caller's current plan as well, so taking the first name is unsafe.
+	if match := requiredPlanRE.FindStringSubmatch(message); len(match) > 0 {
+		for _, name := range match[1:] {
+			if name != "" {
+				return strings.ToUpper(name[:1]) + strings.ToLower(name[1:])
+			}
+		}
+	}
+	plans := planRE.FindAllString(message, -1)
+	if len(plans) == 0 {
+		return ""
+	}
+	for _, name := range plans[1:] {
+		if !strings.EqualFold(name, plans[0]) {
+			return "" // ambiguous; leave the original message available
+		}
+	}
+	return strings.ToUpper(plans[0][:1]) + strings.ToLower(plans[0][1:])
+}
 
 // PlanError is returned for HTTP 403 responses caused by plan restrictions.
 type PlanError struct {
 	// APIError is the underlying API error.
 	APIError *APIError
-	// RequiredPlan is the plan name mentioned in the API message, when detected.
+	// RequiredPlan is the required plan inferred from the API message,
+	// or empty when the message does not identify it unambiguously.
 	RequiredPlan string
 }
 
@@ -125,7 +155,7 @@ func (e *PlanError) Error() string {
 
 // Unwrap returns the underlying APIError.
 func (e *PlanError) Unwrap() error {
-	if e == nil {
+	if e == nil || e.APIError == nil {
 		return nil
 	}
 	return e.APIError
@@ -207,11 +237,7 @@ func newAPIError(statusCode int, body []byte, retryAfter string, retried int) er
 	case 401:
 		sentinels = append(sentinels, ErrUnauthorized)
 	case 403:
-		plan := ""
-		if m := planRE.FindString(apiErr.Message); m != "" {
-			plan = strings.ToUpper(m[:1]) + strings.ToLower(m[1:])
-		}
-		base = &PlanError{APIError: apiErr, RequiredPlan: plan}
+		base = &PlanError{APIError: apiErr, RequiredPlan: detectRequiredPlan(apiErr.Message)}
 		sentinels = append(sentinels, ErrForbidden)
 	case 404:
 		sentinels = append(sentinels, ErrNotFound)

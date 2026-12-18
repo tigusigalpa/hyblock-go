@@ -68,8 +68,8 @@ func ExampleClient_Ping() {
 // time-dependent.
 func ExampleClient_FetchAllOpenInterest() {
 	client := exampleAPIClient()
-	start := time.Now().UTC().AddDate(0, -3, 0)
-	end := time.Now().UTC()
+	end := time.Now().UTC().Truncate(24 * time.Hour)
+	start := end.AddDate(0, -3, 0)
 	candles, err := client.FetchAllOpenInterest(context.Background(), hyblock.OpenInterestParams{
 		Coin:      "BTC",
 		Exchange:  hyblock.Ptr(hyblock.Exchange("binance_perp_stable")),
